@@ -1,0 +1,6 @@
+# Por si alguien arma la app aquí adentro: sus datos no se suben
+.DS_Store
+mis_datos/
+/datos/
+/entrada/
+/respaldos/

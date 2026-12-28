@@ -1,0 +1,33 @@
+/* Cuando la persona escoge su color, aquí se pintan con él los azules que las pantallas traen fijos. arma.mjs lo agrega solo si datos/mia.css cambia --azul.
+   Todo sale de --azul. Los colores de las respuestas se quedan igual, también el azul de lo que solo informa: si no, con un color rojizo parecería que algo está mal. */
+:root {
+  --azul-hondo: color-mix(in srgb, var(--azul) 80%, #000); --azul-fondo: color-mix(in srgb, var(--azul) 10%, #fff); --celeste: color-mix(in srgb, var(--azul) 60%, #fff); --g-claro: color-mix(in srgb, var(--azul) 50%, #fff);
+  --azul-vivo: color-mix(in srgb, var(--azul) 86%, #fff); --azul-suave: color-mix(in srgb, var(--azul) 13%, #fff); --azul-pagina: color-mix(in srgb, var(--azul) 5%, #fff);
+  --s-boton: inset 0 1px 0 rgb(255 255 255 / .28), 0 1px 2px rgb(0 0 0 / .25), 0 6px 14px -6px color-mix(in srgb, var(--azul) 60%, transparent);
+}
+html { background: var(--azul-pagina); }
+.v-cuerpo::before { background: radial-gradient(60% 44% at 22% 0%, #fff 0, rgb(255 255 255 / 0) 70%) no-repeat, linear-gradient(180deg, color-mix(in srgb, var(--azul) 22%, #fff) 0, var(--azul-suave) 34%, var(--azul-pagina) 78%) no-repeat var(--azul-pagina); }
+.v-cuerpo::after { background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--azul) 17%, transparent) 1px, transparent 1.4px); }
+.v-velo { background: linear-gradient(0deg, var(--azul-pagina) 12%, transparent); }
+.v-icono3d { background: linear-gradient(180deg, #fff, var(--azul-fondo)); }
+.v-boton.fuerte, .v-capsula.fuerte { background: linear-gradient(180deg, var(--azul-vivo), var(--azul)) !important; }
+.v-boton.suave, .v-renglon:not([data-estado=detenido]) .v-capsula:not(.fuerte) { background: var(--azul-suave) !important; --corte: var(--azul-suave); }
+.v-respuestas button { background: var(--azul-suave); }
+.v-renglon[aria-current]:not([data-estado=detenido]) .v-capsula:not(.fuerte) { background: #fff !important; --corte: #fff; }
+.v-numero:not([data-estado=detenido]) { background: linear-gradient(180deg, var(--azul-vivo), var(--azul)); box-shadow: 0 1.5px 0 var(--azul-hondo); }
+.v-siglas { background: linear-gradient(180deg, var(--celeste), var(--azul-vivo)); }
+.v-segmentos, .v-cierra { background: color-mix(in srgb, var(--azul) 15%, #fff) !important; }
+.v-campo input:focus, .v-campo textarea:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--azul) 25%, transparent); }
+.v-cal-dias button[aria-pressed=true] small { color: #fff; }
+.v-puntos li::before { background: var(--celeste); }
+.v-hoja { background: var(--azul-fondo); }
+.v-calor [data-paso='1'] { background: var(--azul-suave); } .v-calor [data-paso='2'] { background: color-mix(in srgb, var(--azul) 28%, #fff); } .v-calor [data-paso='3'] { background: var(--g-claro); } .v-calor [data-paso='4'] { background: var(--azul-vivo); } .v-calor [data-paso='5'] { background: var(--azul-hondo); }
+.v-historial li[data-tono=hoy] > i:empty::after { box-shadow: 0 0 0 4px color-mix(in srgb, var(--azul) 20%, transparent); }
+@media (max-width: 999px) { .v-pestanas-lista a[aria-current] { background: var(--azul-suave); --corte: var(--azul-suave); } }
+@media (hover: hover) { .v-boton.suave:hover, .v-renglon:not([data-estado=detenido]) .v-capsula:not(.fuerte):hover, .v-respuestas button:hover { background: color-mix(in srgb, var(--azul) 20%, #fff) !important; } .v-opciones button:hover { background: var(--azul-pagina); } .v-paso:hover .fondo, .v-col:hover .fondo { fill: var(--azul-pagina); } }
+.v-motivo[data-tono=azul], .v-cambios i[data-tono=azul] { --azul: #0A5FB4; color: #0A5FB4 !important; }
+.v-siglas, .v-icono3d { box-shadow: 0 0 0 .5px rgb(0 0 0 / .1), 0 6px 14px -7px rgb(0 0 0 / .4); }
+.v-r-punta .v-sim, .v-opciones .v-sim:last-child, .v-cambios a > .v-sim { color: #8C939C; }
+@media (min-width: 1000px) { .v-pestanas-lista a:not([aria-current]), .v-otras { color: #4A5361; --corte: var(--azul-suave); } }
+/* Los azules que van escritos en las gráficas */
+[stop-color="#1D74CC"] { stop-color: var(--azul-vivo); } [stop-color="#0A5FB4"] { stop-color: var(--azul); } [fill="#084A8C"] { fill: var(--azul-hondo); }

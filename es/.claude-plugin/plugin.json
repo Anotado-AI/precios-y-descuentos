@@ -1,0 +1,12 @@
+{
+  "name": "precios",
+  "version": "1.0.0",
+  "description": "Arma en la computadora de la persona una app de precios y descuentos con sus ventas y sus costos: cuánto deja cada descuento, quién cumplió lo que prometió y dónde se va el margen. Úsala cuando pida armar o actualizar su app de precios o de descuentos.",
+  "author": {
+    "name": "Anotado",
+    "url": "https://anotado.ai"
+  },
+  "license": "SUL-1.0",
+  "homepage": "https://anotado.ai/app/precios-y-descuentos/",
+  "repository": "https://github.com/Anotado-AI/precios-y-descuentos"
+}

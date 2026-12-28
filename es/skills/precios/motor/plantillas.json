@@ -1,0 +1,293 @@
+{
+  "que_es": "Redacción fija que funciona sin IA. respuestaFija, textoParaCliente, paraFacturar, paraLaDireccion y paraCobranza, de textos.js, llenan las llaves con cifras calculadas. Un párrafo que pide un dato que no existe se salta completo. Cuando hay varias redacciones entre corchetes, sale la primera que tiene todos sus datos.",
+  "respuesta_al_vendedor": {
+    "abre": {
+      "todo": "{vendedor}, adelante con {cliente}. Le damos {descuento_autorizado} en {el_producto}, a {precio_autorizado} por {unidad}, por {meses}.",
+      "todo_propuesta": "{vendedor}, a {cliente} le ofrecemos {descuento_autorizado} en {el_producto}, a {precio_autorizado} por {unidad}, por {meses}.",
+      "adicional": "{vendedor}, a {cliente} {le_ofrecemos} {descuento_autorizado} en {el_producto}, solo en lo que pase de {el_tope}. Eso queda a {precio_autorizado} por {unidad} y lo demás sigue a {precio_hoy}. Le facturamos todo a {precio_hoy} y al final le hacemos una nota de crédito por la diferencia.",
+      "al_cumplir": "{vendedor}, a {cliente} {le_ofrecemos} el descuento al final. Paga {precio_hoy} por {unidad} y, si en {meses} compra {volumen_prometido} al mes, le hacemos una nota de crédito para que todo le quede a {precio_autorizado}.",
+      "plazo": "{vendedor}, a {cliente} le damos {plazo_autorizado} para pagar {el_producto}, por {meses}. {lo_demas}",
+      "plazo_propuesta": "{vendedor}, a {cliente} le ofrecemos {plazo_autorizado} para pagar {el_producto}, por {meses}. {lo_demas}",
+      "rechazada": "{vendedor}, esta vez no le bajamos el precio a {cliente}. En {el_producto} sigue a {precio_hoy} por {unidad}.",
+      "rechazada_plazo": "{vendedor}, esta vez no le damos más días a {cliente}. Se queda en {plazo_hoy}."
+    },
+    "a_cobranza": "{vendedor}, los {plazo_pedido} que pide {cliente} los decide Cobranza. Espera su confirmación antes de ofrecerlos.",
+    "a_cambio": "Es a cambio de que {cosas}.",
+    "cosas": {
+      "de_contado": "pague de contado todo el pedido",
+      "a_dias": "pague todo a {plazo_autorizado}",
+      "recoge": "recoja todo en la sucursal",
+      "otra_linea": "nos compre {otra_linea}"
+    },
+    "ofrecio": "Además ofreció pagar {ofrece_pagar}. Que lo ponga en la orden de compra.",
+    "porque_no": {
+      "abajo_del_minimo": [
+        "Si le damos {lo_que_pide}, {la_unidad} queda en {precio_pedido}, abajo de nuestro mínimo, y {cuesta_si_pide}.",
+        "Si le damos {lo_que_pide}, {la_unidad} queda en {precio_pedido}, abajo de nuestro mínimo."
+      ],
+      "sin_contribucion": "Si le damos {lo_que_pide}, ya no nos queda nada en cada {unidad}.",
+      "solo_si_cumple": [
+        "Lo que pide solo nos conviene si compra todo lo que promete. Con lo que suelen cumplir los clientes, {cambio_si_suelen}.",
+        "Lo que pide solo nos conviene si compra todo lo que promete."
+      ],
+      "descuento_vencido": "Su descuento de {vencido_pct} ya había terminado y sigue activo. Le toca {le_toca}, y eso lo vemos aparte.",
+      "baja": [
+        "Si le damos {lo_que_pide}, {cuesta_si_pide}.",
+        "Si le damos {lo_que_pide}, ganamos menos que hoy."
+      ]
+    },
+    "renueva": "Su descuento de {vencido_pct} ya había terminado y sigue activo. Se lo renovamos por {meses} porque la vez pasada sí compró lo que prometió. Al terminar regresa a {regresa_a}.",
+    "renueva_sin_cumplir": "Su descuento de {vencido_pct} ya había terminado y sigue activo. Se lo renovamos por {meses}, y al terminar regresa a {regresa_a}.",
+    "regresa": "Al terminar regresa a {regresa_a}, porque su descuento de {vencido_pct} ya había terminado y seguía activo.",
+    "porque_no_plazo": {
+      "abajo_del_minimo": "Ya paga {precio_hoy} por {unidad}, abajo de nuestro mínimo. No podemos darle más días de crédito.",
+      "sin_contribucion": "Si nos paga a {plazo_pedido}, ya no nos queda nada en cada {unidad}.",
+      "solo_si_cumple": [
+        "Lo que pide solo nos conviene si compra todo lo que promete. Con lo que suelen cumplir los clientes, {cambio_si_suelen}.",
+        "Lo que pide solo nos conviene si compra todo lo que promete."
+      ],
+      "baja": [
+        "Con los {plazo_pedido} que pide {cuesta_si_pide}.",
+        "Con los {plazo_pedido} que pide ganamos menos que hoy."
+      ]
+    },
+    "cuenta": "Con este trato, {si_compra} {los_que_promete}, {cambio_autorizado}.",
+    "cuenta_sin_promesa": "Con este trato {cambio_autorizado}.",
+    "cuenta_plazo": [
+      "Con {con_los_dias} {cambio_autorizado}.",
+      "Con este trato {cambio_autorizado}."
+    ],
+    "cuenta_al_cumplir": [
+      "Si no llega a ese volumen, no nos cuesta nada. Si llega, {cambio_autorizado}.",
+      "Si no llega a ese volumen, no hay nota de crédito."
+    ],
+    "varios_productos": {
+      "abre": {
+        "todo": "{vendedor}, adelante con {cliente}. Por {meses} le damos {cada_descuento}.",
+        "todo_propuesta": "{vendedor}, a {cliente} le ofrecemos {cada_descuento}, por {meses}.",
+        "adicional": "{vendedor}, a {cliente} le mejoramos el precio solo en lo adicional que compre. En eso {le_ofrecemos} {cada_descuento}. Lo que ya compra se queda al precio de hoy.",
+        "al_cumplir": "{vendedor}, a {cliente} {le_ofrecemos} el descuento al final. Paga los precios de hoy y, si en {meses} compra lo que promete, le hacemos una nota de crédito por la diferencia: {cada_descuento}.",
+        "plazo": "{vendedor}, a {cliente} le damos {plazo_autorizado} para pagar {el_producto}, por {meses}. {lo_demas}",
+        "plazo_propuesta": "{vendedor}, a {cliente} le ofrecemos {plazo_autorizado} para pagar {el_producto}, por {meses}. {lo_demas}",
+        "rechazada": "{vendedor}, esta vez no le bajamos el precio a {cliente} en {productos}. Se queda como está."
+      },
+      "porque_no": {
+        "abajo_del_minimo": "El {descuento_que_falla} que pide en {producto_que_falla} deja el precio en {precio_que_falla}, abajo de nuestro mínimo.",
+        "sin_contribucion": "Con el {descuento_que_falla} que pide en {producto_que_falla} ya no nos queda nada en cada {unidad_que_falla}.",
+        "solo_si_cumple": [
+          "Lo que pide solo nos conviene si compra todo lo que promete. Con lo que suelen cumplir los clientes, {cambio_si_suelen}.",
+          "Lo que pide solo nos conviene si compra todo lo que promete."
+        ],
+        "baja": [
+          "Si le damos lo que pide, {cuesta_si_pide}.",
+          "Si le damos lo que pide, ganamos menos que hoy."
+        ],
+        "descuento_vencido": "El descuento que ya tenía terminó y sigue activo. Primero regresa a sus precios de antes, y después vemos este."
+      },
+      "cuenta": [
+        "Con este trato, {si_compra} {promete_pesos} al mes, {cambio_autorizado}.",
+        "Con este trato, {si_compra} lo que promete, {cambio_autorizado}."
+      ],
+      "seguimiento": [
+        "Pídele la orden de compra por {promete_pesos} al mes. Cada mes revisamos cuánto lleva.",
+        "Pídele la orden de compra por lo que promete. Cada mes revisamos cuánto lleva."
+      ],
+      "si_acepta": [
+        "Si acepta, pídele la orden de compra por {promete_pesos} al mes. Cada mes revisamos cuánto lleva.",
+        "Si acepta, pídele la orden de compra por lo que promete. Cada mes revisamos cuánto lleva."
+      ]
+    },
+    "vencido": "Empieza cuando pague los {vencido} que tiene vencidos. Pregúntale qué día los paga.",
+    "falta": "Para que empiece falta {falta}.",
+    "falta_ademas": "También falta {falta}.",
+    "falta_firma": "{vendedor}, espera antes de ofrecérselo a {cliente}: queda abajo del mínimo y falta que firme la dirección general.",
+    "no_bajes": "No bajes de {precio_autorizado} sin hablar conmigo.",
+    "si_acepta": "Si acepta, pídele la orden de compra por {volumen_prometido} al mes. Cada mes revisamos cuánto lleva.",
+    "seguimiento": "Pídele la orden de compra por {volumen_prometido} al mes. Cada mes revisamos cuánto lleva.",
+    "reclamo": "Lo urgente es lo que tiene en aclaración: {reclamo}. Háblale, ofrécele una disculpa y dile qué día le contestamos. Si procede, la nota de crédito se aplica una sola vez; en cambio, un descuento nos cuesta cada mes.",
+    "reclamo_plazo": "Lo urgente es lo que tiene en aclaración: {reclamo}. Háblale, ofrécele una disculpa y dile qué día le contestamos.",
+    "reclamo_primero": "Antes de hablar de esto, ofrécele una disculpa por lo que tiene en aclaración: {reclamo}.",
+    "que_pague": "Tiene {vencido} vencidos y eso va primero. Pregúntale qué día los paga.",
+    "que_pague_aparte": "Aparte de lo que está en aclaración, tiene {vencido} vencidos. Pregúntale qué día los paga.",
+    "pide_la_cotizacion": "Pídele la cotización del otro proveedor y tráemela, para ver que sea el mismo producto y la misma entrega.",
+    "que_sigue": "Si puede {puerta}, lo volvemos a ver."
+  },
+  "para_el_cliente": {
+    "confirma": "Te confirmo el acuerdo:",
+    "como_pides": "Sí te podemos dar lo que pides:",
+    "quedamos_debe": "Te confirmo lo que acordamos. Entra en vigor el mes siguiente a que te pongas al corriente con {lo_vencido}:",
+    "como_pides_debe": "Sí te podemos dar lo que pides. Primero necesitamos que te pongas al corriente con {lo_vencido}.\n\nDesde el mes que sigue a tu pago",
+    "propone": "Revisamos tu solicitud y esto es lo que te podemos ofrecer:",
+    "primero_paga": "Revisamos tu solicitud. Primero necesitamos que te pongas al corriente con {lo_vencido}.",
+    "propone_despues": "Desde el mes que sigue a tu pago, esto es lo que te podemos ofrecer:",
+    "trato": {
+      "todo": "el precio {del_producto} te queda en {precio_autorizado} por {unidad}, más IVA, por {vigencia}.",
+      "adicional": "en {el_producto}, lo que pase de {el_tope} te queda a {precio_autorizado} por {unidad}, más IVA. Hasta ahí sigue a {precio_hoy}. Vale por {vigencia}.",
+      "al_cumplir": "en {el_producto} sigues a {precio_hoy} por {unidad}, más IVA, y el descuento va al final. Si en {los_meses} nos compras {meta_en_total}, te hacemos una nota de crédito para que todo te quede a {precio_autorizado}.",
+      "plazo": "tienes {plazo_autorizado} para pagar {el_producto}, por {vigencia}. El precio sigue igual.",
+      "plazo_propuesta": "{plazo_autorizado} para pagar {el_producto}, por {vigencia}. El precio sigue igual."
+    },
+    "como_se_paga": "Te facturamos todo a {precio_hoy}. Al terminar {los_meses_solos} sumamos todo lo que compraste, y por lo que pase de {tope} te hacemos una nota de crédito por la diferencia.",
+    "a_cambio": "Esto aplica si {cosas}.",
+    "cosas": {
+      "de_contado": "pagas de contado todo el pedido",
+      "a_dias": "pagas todo a {plazo_autorizado}",
+      "recoge": "recoges todo en nuestra sucursal",
+      "otra_linea": "nos compras {otra_linea}, más IVA"
+    },
+    "compromiso": [
+      "A cambio nos compras {volumen_prometido} al mes y nos pagas {ofrece_pagar}, como nos ofreciste. Mándame la orden de compra y cada mes te digo cuánto llevas.",
+      "A cambio nos compras {volumen_prometido} al mes, como nos ofreciste. Mándame la orden de compra y cada mes te digo cuánto llevas."
+    ],
+    "ofreciste": "A cambio nos pagas {ofrece_pagar}, como nos ofreciste.",
+    "lista": [
+      "El descuento es de {descuento_autorizado} sobre la lista, y al terminar {los_meses_solos} {regresas}. Si la lista cambia, te aviso antes y tu precio cambia igual.",
+      "El descuento es de {descuento_autorizado} sobre la lista. Si la lista cambia, te aviso antes y tu precio cambia igual."
+    ],
+    "falta": "Te aviso en cuanto empiece.",
+    "cierra": "¿Cómo lo ves? Si estás de acuerdo, mándame la orden de compra por {volumen_prometido} al mes y cada mes te digo cuánto llevas.",
+    "cierra_debe": "¿Cómo lo ves? Si estás de acuerdo, dime qué día nos pagas lo vencido y mándame la orden de compra por {volumen_prometido} al mes. Cada mes te digo cuánto llevas.",
+    "cierra_sin_promesa": "¿Cómo lo ves? Si estás de acuerdo, contéstame por aquí y lo dejamos listo.",
+    "cierra_debe_sin_promesa": "¿Cómo lo ves? Si estás de acuerdo, dime qué día nos pagas lo vencido.",
+    "disculpa": "Antes que nada, una disculpa por la factura que tienes en aclaración. Lo estamos revisando y te aviso en cuanto tengamos respuesta.",
+    "en_revision": "Ya recibimos tu solicitud de {lo_que_pidio} en {el_producto}. Un descuento así lo autoriza nuestra dirección general. Te aviso en cuanto me contesten, y mientras tanto no cambia nada.",
+    "en_revision_plazo": "Ya recibimos tu solicitud de {plazo_pedido} para pagar {el_producto}. Eso lo revisa quien lleva la cobranza. Te aviso en cuanto me contesten, y mientras tanto no cambia nada.",
+    "mientras_paga": "Mientras, ¿qué día nos puedes pagar {lo_vencido}?",
+    "rechazada": [
+      "Revisamos tu solicitud. Aun con {lo_que_ofrece}, no te podemos dar ese descuento. El precio {del_producto} se queda en {precio_hoy} por {unidad}, más IVA.",
+      "Revisamos tu solicitud y no te podemos dar ese descuento. El precio {del_producto} se queda en {precio_hoy} por {unidad}, más IVA."
+    ],
+    "rechazada_otro_proveedor": "Revisamos tu solicitud y no llegamos a ese precio. Por ahora {el_producto} sigue en {precio_hoy} por {unidad}, más IVA.",
+    "pide_cotizacion": "Mándame la cotización del otro proveedor, para ver que sea el mismo producto y la misma entrega. Con eso vemos qué podemos hacer.",
+    "pide_cotizacion_y_pago": "Mándame la cotización del otro proveedor, para ver que sea el mismo producto y la misma entrega, y dime qué día nos pagas {lo_vencido}. Con eso vemos qué podemos hacer.",
+    "que_dia_pagas": "Aparte, ¿qué día nos pagas {lo_vencido}?",
+    "rechazada_vencido": [
+      "Revisamos tu solicitud. Aun con {lo_que_ofrece}, no podemos bajar más el precio {del_producto}. Hoy pagas {precio_hoy} por {unidad}, más IVA, con un descuento de {vencido_pct} que ya terminó. Antes de ajustarlo te aviso.",
+      "Revisamos tu solicitud y no podemos bajar más el precio {del_producto}. Hoy pagas {precio_hoy} por {unidad}, más IVA, con un descuento de {vencido_pct} que ya terminó. Antes de ajustarlo te aviso."
+    ],
+    "rechazada_plazo": "Revisamos tu solicitud y por ahora no te podemos dar más días para pagar {el_producto}. Sigues en {plazo_hoy}.",
+    "si_paga": "Si te pones al corriente con {lo_vencido}, lo volvemos a revisar.",
+    "tras_el_reclamo": "En cuanto quede tu aclaración, lo volvemos a ver contigo.",
+    "que_sigue": "Si puedes {puerta}, dime y lo volvemos a ver.",
+    "varios_productos": {
+      "trato": {
+        "todo": "te damos {cada_descuento}, más IVA, por {vigencia}.",
+        "adicional": "en lo adicional que compres te damos {cada_descuento}, más IVA, por {vigencia}. Lo que ya compras sigue al precio de hoy.",
+        "al_cumplir": [
+          "sigues con los precios de hoy y el descuento va al final. Si en {los_meses} compras {promete_pesos_total}, más IVA, te hacemos una nota de crédito por la diferencia: {cada_descuento}, más IVA.",
+          "sigues con los precios de hoy y el descuento va al final. Si en {los_meses} compras lo que nos ofreciste, te hacemos una nota de crédito por la diferencia: {cada_descuento}, más IVA."
+        ]
+      },
+      "como_se_paga": "Te facturamos todo a los precios de hoy. Al terminar {los_meses_solos} sumamos lo que compraste, y por lo adicional que compraste te hacemos una nota de crédito por la diferencia.",
+      "compromiso": [
+        "A cambio nos compras {promete_pesos} al mes, más IVA, como nos ofreciste. Mándame la orden de compra y cada mes te digo cuánto llevas.",
+        "A cambio nos compras lo que nos ofreciste. Mándame la orden de compra y cada mes te digo cuánto llevas."
+      ],
+      "lista": [
+        "Son descuentos sobre la lista, y al terminar {los_meses_solos} {regresas}. Si la lista cambia, te aviso antes y tus precios cambian igual.",
+        "Son descuentos sobre la lista. Si la lista cambia, te aviso antes y tus precios cambian igual."
+      ],
+      "cierra": [
+        "¿Cómo lo ves? Si estás de acuerdo, mándame la orden de compra por {promete_pesos} al mes, más IVA, y cada mes te digo cuánto llevas.",
+        "¿Cómo lo ves? Si estás de acuerdo, mándame la orden de compra por lo que nos ofreciste y cada mes te digo cuánto llevas."
+      ],
+      "cierra_debe": [
+        "¿Cómo lo ves? Si estás de acuerdo, dime qué día nos pagas lo vencido y mándame la orden de compra por {promete_pesos} al mes, más IVA. Cada mes te digo cuánto llevas.",
+        "¿Cómo lo ves? Si estás de acuerdo, dime qué día nos pagas lo vencido y mándame la orden de compra por lo que nos ofreciste. Cada mes te digo cuánto llevas."
+      ],
+      "en_revision": "Ya recibimos tu solicitud de descuento en {productos}. Un descuento así lo autoriza nuestra dirección general. Te aviso en cuanto me contesten, y mientras tanto no cambia nada.",
+      "rechazada_otro_proveedor": "Revisamos tu solicitud y no llegamos a esos precios. Por ahora {productos} siguen como están.",
+      "rechazada": [
+        "Revisamos tu solicitud. Aun con {lo_que_ofrece}, no te podemos dar esos descuentos. Los precios {del_producto} se quedan como están.",
+        "Revisamos tu solicitud y no te podemos dar esos descuentos. Los precios {del_producto} se quedan como están."
+      ]
+    }
+  },
+  "para_la_direccion": {
+    "pide": "Necesito tu firma para darle a {cliente} un precio abajo del mínimo: {el_producto} a {precio_autorizado} por {unidad}. El mínimo es {precio_minimo} y hoy paga {precio_hoy}.",
+    "varios_productos": "Necesito tu firma para darle a {cliente} precios abajo del mínimo: {cada_descuento}.",
+    "alcance": {
+      "adicional": "Es solo en lo que pase de {el_tope}. Lo demás sigue a {precio_hoy}.",
+      "al_cumplir": "Se lo pagaríamos al final con una nota de crédito, solo si cumple."
+    },
+    "promete": "Hoy nos compra {volumen_hoy} al mes y promete {volumen_prometido}. {si_cumple}, {cambio_autorizado}.",
+    "no_promete": "Nos compra {volumen_hoy} al mes y no promete comprar más. Con ese precio, {cambio_autorizado}.",
+    "cuenta": "Con esos precios, {cambio_autorizado}.",
+    "termina": "Sería por {meses}, y al terminar regresa a {regresa_a}.",
+    "vencido": "Tiene {vencido} vencidos. El precio nuevo empieza cuando los pague.",
+    "motivo": "Esto dice {vendedor}: «{motivo}»"
+  },
+  "para_cobranza": {
+    "pide": {
+      "con_dias": "{cliente} pide {plazo_pedido} para pagar {el_producto}. Hoy tiene {plazo_hoy}.",
+      "de_contado": "{cliente} pide {plazo_pedido} para pagar {el_producto}. Hoy paga de contado.",
+      "sin_confirmar": "{cliente} pide {plazo_pedido} para pagar {el_producto}. No tengo confirmado cuántos días tiene hoy.",
+      "paga_a": "{cliente} pide {plazo_pedido} para pagar {el_producto}. No tengo confirmado cuántos días tiene hoy. En la práctica paga a los {paga_a}, y con eso hice la cuenta."
+    },
+    "motivo": "Esto dice {vendedor}: «{motivo}».",
+    "cuesta": "Con {plazo_pedido}, {cambio_si_pide}.",
+    "cuesta_si_promete": "Con {plazo_pedido}, si compra lo que promete, {cambio_si_pide}. Si no compra más, {cambio_si_no_compra}.",
+    "falta": {
+      "costo": "Todavía no tengo el costo, así que no sé cuánto cambia lo que ganamos.",
+      "plazo": [
+        "Falta saber cuándo paga hoy para decirte cuánto cambia lo que ganamos. Con lo que compra hoy, financiarle los {plazo_pedido} completos nos cuesta {dias_completos} al mes.",
+        "Falta saber cuándo paga hoy para decirte cuánto cambia lo que ganamos."
+      ],
+      "tasa": "Falta cargar cuánto nos cuesta el dinero al año para saber cuánto cambia lo que ganamos."
+    },
+    "vencido": "Debe {vencido} que ya se vencieron, con IVA.",
+    "reclamo": "Tiene {reclamo} sin pagar por facturas en aclaración.",
+    "decide": "Tú decides. ¿Me dices si se los damos o no?"
+  },
+  "pide_un_dato": {
+    "cotizacion": {
+      "que": "la cotización del otro proveedor",
+      "texto": "{vendedor}, antes de contestarle a {cliente} necesito ver la cotización del otro proveedor, con especificaciones y condiciones de entrega. Así comparo lo mismo contra lo mismo. ¿Me la mandas hoy?"
+    },
+    "pedido": {
+      "que": "el volumen por escrito",
+      "texto": "{vendedor}, antes de contestarle a {cliente} necesito que ponga por escrito cuánto va a comprar cada mes. Con un correo basta. ¿Se lo pides hoy?"
+    },
+    "pago": {
+      "que": "la fecha en que paga lo vencido",
+      "texto": "{vendedor}, antes de contestarle a {cliente} necesito saber qué día paga los {vencido} que ya se vencieron. ¿Le preguntas hoy?"
+    },
+    "reclamo": {
+      "que": "en qué va su aclaración",
+      "texto": "{vendedor}, antes de contestarle a {cliente} necesito saber en qué va su aclaración. ¿Lo revisas hoy y me dices?"
+    }
+  },
+  "para_facturar": {
+    "espera": {
+      "pago": "Todavía no cambies nada. Te aviso cuando {cliente} pague los {vencido} vencidos, y entonces haces esto:",
+      "firma": "Todavía no cambies nada. Te aviso cuando firme la dirección general, y entonces haces esto:",
+      "pago_y_firma": "Todavía no cambies nada. Te aviso cuando firme la dirección general y {cliente} pague los {vencido} vencidos. Entonces haces esto:",
+      "otra": "Todavía no cambies nada. Te aviso cuando empiece, y entonces haces esto:"
+    },
+    "todo": "Ponle a {cliente} {descuento_autorizado} de descuento sobre la lista en {el_producto}. Hoy queda en {precio_autorizado} por {unidad}, más IVA. Vale por {vigencia_factura}. Al terminar, regrésalo a {regresa_a}.",
+    "adicional": "Síguele facturando a {cliente} {el_producto} a {precio_hoy} por {unidad}, como hoy. El descuento va en una sola nota de crédito al final. Suma lo que compre en {vigencia_factura}: lo que pase de {tope} le queda {abajo_de_lista}, que hoy son {precio_autorizado}, y la nota es por la diferencia.",
+    "al_cumplir": "Síguele facturando a {cliente} {el_producto} a {precio_hoy} por {unidad}, como hoy. El descuento va en una sola nota de crédito al final. Suma lo que compre en {vigencia_factura}: si llega a {meta_en_total}, hazle la nota para que todo le quede {abajo_de_lista}, que hoy son {precio_autorizado}. Si no llega, no emitas nota de crédito.",
+    "plazo": "Ponle a {cliente} {plazo_autorizado} de crédito, {solo_en}. Vale por {vigencia_factura}. Al terminar, regrésalo a {plazo_hoy}.",
+    "termina": "Después sigue como hoy.",
+    "termina_vencido": "Después, regrésalo a {regresa_a}.",
+    "a_cambio": "Solo aplica si {cosas}.",
+    "cosas": {
+      "de_contado": "paga de contado todo el pedido",
+      "a_dias": "paga todo a {plazo_autorizado}",
+      "recoge": "recoge todo en la sucursal",
+      "otra_linea": "compra {otra_linea}"
+    },
+    "ofrecio": "Además, en esos meses ponlo a pagar {ofrece_pagar}, que fue lo que ofreció.",
+    "varios_productos": {
+      "todo": [
+        "Ponle a {cliente} {descuento_parejo} de descuento sobre la lista en {cubre}. Vale por {vigencia_factura}. Al terminar, regrésalo a {al_terminar}.",
+        "Ponle a {cliente} estos descuentos sobre la lista, con los precios de hoy: {cada_descuento}. Vale por {vigencia_factura}. Al terminar, regrésalo a {al_terminar}."
+      ],
+      "adicional": "Síguele facturando a {cliente} a los precios de hoy. El descuento va en una sola nota de crédito al final. Suma lo que compre en {vigencia_factura}: a lo adicional que compre le toca {cada_descuento}, y la nota es por la diferencia.",
+      "al_cumplir": [
+        "Síguele facturando a {cliente} a los precios de hoy. El descuento va en una sola nota de crédito al final. Suma lo que compre en {vigencia_factura}: si compra {promete_pesos_total}, sin IVA, le toca {cada_descuento}, y la nota es por la diferencia. Si no llega, no emitas nota de crédito.",
+        "Síguele facturando a {cliente} a los precios de hoy. El descuento va en una sola nota de crédito al final. Suma lo que compre en {vigencia_factura}: si compra lo que prometió, le toca {cada_descuento}, y la nota es por la diferencia. Si no llega, no emitas nota de crédito."
+      ]
+    }
+  }
+}
